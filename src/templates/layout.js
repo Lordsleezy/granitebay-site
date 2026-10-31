@@ -199,12 +199,12 @@ function localBusinessSchema() {
     brand: { "@type": "Brand", name: site.name },
     parentOrganization: {
       "@type": "HomeAndConstructionBusiness",
-      "@id": "https://twinriversfence.com/#organization",
+      "@id": "https://twinriversfence.com/#business",
       name: "Twin Rivers Fence",
       url: "https://twinriversfence.com/",
       telephone: "+19169062254",
     },
-    branchOf: { "@id": "https://twinriversfence.com/#organization" },
+    branchOf: { "@id": "https://twinriversfence.com/#business" },
     areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
     address: {
       "@type": "PostalAddress",

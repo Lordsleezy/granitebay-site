@@ -34,7 +34,7 @@ export const site = {
     "https://rosevillefencingca.com/",
     "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
   ],
-  ogImage: "https://granitebayfencing.com/favicon-512x512.png",
+  ogImage: "https://granitebayfencing.com/og-cover.jpg",
   themeColor: "#fffaf2",
   turnstileSiteKey: String(process.env.TURNSTILE_SITE_KEY || "").trim(),
   schemaDescription:

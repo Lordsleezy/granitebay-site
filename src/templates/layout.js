@@ -175,12 +175,24 @@ function breadcrumbSchema(crumbs) {
   };
 }
 
+function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Twin Rivers Fence",
+    alternateName: [site.localName, "Twin Rivers LLC"].filter(Boolean),
+    url: site.domain + "/",
+    publisher: { "@id": "https://twinriversfence.com/#business" },
+  };
+}
+
 function localBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": ["HomeAndConstructionBusiness", "FenceContractor"],
     "@id": `${site.domain}/#localbusiness`,
     name: site.name,
+    legalName: "Twin Rivers LLC",
     alternateName: [site.localName, site.searchName].filter(Boolean),
     url: site.domain + "/",
     telephone: site.phoneTel,
@@ -361,7 +373,7 @@ export function renderLayout({
   noindex = false,
 }) {
   const url = canonical || `${site.domain}${path}`;
-  const allSchemas = [localBusinessSchema(), ...schemas.filter(Boolean)];
+  const allSchemas = [localBusinessSchema(), websiteSchema(), ...schemas.filter(Boolean)];
   const schemaTags = allSchemas
     .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
     .join("\n");
@@ -384,15 +396,22 @@ export function renderLayout({
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="${escapeHtml(site.name)}">
-<meta property="og:image" content="${site.ogImage}">
-<meta property="og:image:alt" content="${escapeHtml(site.name)} — ${escapeHtml(site.address.locality)} fence contractors">
+<meta property="og:image" content="${site.domain}/og-cover.jpg">
+<meta property="og:image:secure_url" content="${site.domain}/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wood privacy fence installed by Twin Rivers Fence">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
-<meta name="twitter:image" content="${site.ogImage}">
+<meta name="twitter:image" content="${site.domain}/og-cover.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/css/content.css?v=${assetVersion}">
@@ -425,7 +444,7 @@ ${body}
 </main>
 ${renderFooter()}
 <div class="sticky-call-bar" aria-label="Call for a free estimate">
-  <a href="tel:${site.phoneTel}">Call ${site.phoneDisplay} � Free Estimate</a>
+  <a href="tel:${site.phoneTel}">Call ${site.phoneDisplay} — Free Estimate</a>
 </div>
 ${
   includeHeroCanvas

@@ -1,5 +1,5 @@
 {
-  "name": "Granite Bay Fence Company",
+  "name": "Twin Rivers Fence",
   "short_name": "Twin Rivers",
   "icons": [
     {
@@ -8,12 +8,23 @@
       "type": "image/png"
     },
     {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
       "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
   ],
-  "theme_color": "#0a0a0a",
-  "background_color": "#0a0a0a",
-  "display": "standalone"
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fffaf2",
+  "theme_color": "#24324a"
 }

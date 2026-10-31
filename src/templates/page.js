@@ -256,6 +256,92 @@ function toolCards(cards = []) {
 </section>`;
 }
 
+function presentForSearch(page) {
+  const place = site.address.locality === "Grass Valley" ? "Nevada County" : site.address.locality;
+  const phone = site.phoneDisplay;
+  const license = site.license;
+  const money = {
+    "/fence-repair/": [
+      place + " Fence Repair | Free Estimate",
+      place + " fence repair for leaning posts, broken panels, and gates that will not latch. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/fence-types/privacy-fence/": [
+      place + " Privacy Fence | Free Estimate",
+      "Privacy fence installation in " + place + ". Wood and vinyl, planned for the lot and the HOA. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/fence-types/pool-fence/": [
+      place + " Pool Fence | Free Estimate",
+      "Pool fence in " + place + " with a self-latching gate. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/fence-types/dog-fence/": [
+      place + " Dog Fence | Free Estimate",
+      "Dog fence in " + place + ", sized for the yard. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/fence-types/aluminum-fence/": [
+      place + " Aluminum Fence | Free Estimate",
+      "Aluminum fence in " + place + " for pools, slopes, and front yards. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/fence-types/hoa-fence/": [
+      place + " HOA Fence | Free Estimate",
+      "HOA fence in " + place + ". We match the association submittal before anyone digs. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/custom-gates/": [
+      place + " Driveway Gates | Free Estimate",
+      "Driveway and walk gates in " + place + ". Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/services/fence-staining/": [
+      place + " Fence Staining | Free Estimate",
+      "Fence staining in " + place + " for cedar and redwood that has gone gray. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/calculators/fence-cost-calculator/": [
+      place + " Fence Cost Calculator",
+      "Fence cost calculator for " + place + ". Length, material, and gates change the price. A binding number comes from a site visit. Twin Rivers Fence, CSLB #" + license + ". Call " + phone + ".",
+    ],
+    "/resources/fence-permit-guide/": [
+      place + " Fence Permit Guide",
+      place + " fence permit guide: which desk reviews the job, and what to bring. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/service-areas/penn-valley/": [
+      "Penn Valley Fence Company | Free Estimate",
+      "Penn Valley fence company for ranch wire, horse fence, and home privacy. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/service-areas/nevada-city/": [
+      "Nevada City Fence Company | Free Estimate",
+      "Nevada City fence company for steep lots and historic-district streets. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+    "/service-areas/lake-wildwood/": [
+      "Lake Wildwood Fence Company | Free Estimate",
+      "Lake Wildwood fence company for HOA review and pool barriers. Twin Rivers Fence, CSLB #" + license + ". Free estimate. Call " + phone + ".",
+    ],
+  };
+  if (money[page.path]) {
+    const [title, description] = money[page.path];
+    return { ...page, title, description, h1: title.split(" | ")[0] };
+  }
+  const ownedElsewhere = {
+    "/service-areas/citrus-heights/": "https://twinriversfence.com/fencing/citrus-heights/",
+    "/service-areas/auburn/": "https://twinriversfence.com/fencing/auburn/",
+    "/service-areas/folsom/": "https://folsomfencing.com/",
+    "/service-areas/roseville/": "https://rosevillefencingca.com/",
+    "/service-areas/rocklin/": "https://rocklinfencing.com/",
+    "/service-areas/granite-bay/": "https://granitebayfencing.com/",
+    "/service-areas/elk-grove/": "https://elkgrovefencing.com/",
+    "/service-areas/grass-valley/": "https://twinriversfence.com/fencing/nevada-county/",
+  };
+  if (ownedElsewhere[page.path] && !ownedElsewhere[page.path].startsWith(site.domain)) {
+    const town = page.path.split("/").filter(Boolean).pop().replace(/-/g, " ");
+    const pretty = town.replace(/\b\w/g, (c) => c.toUpperCase());
+    return { ...page, title: "Near " + pretty + " | " + site.address.locality + " Fence Crew" };
+  }
+  if (page.type === "location") {
+    const slug = site.address.locality.toLowerCase().replace(/\s+/g, "-");
+    if (page.path === "/service-areas/" + slug + "/") {
+      return { ...page, title: site.address.locality + " Neighborhood Fence Guide | Twin Rivers Fence" };
+    }
+  }
+  return page;
+}
+
 export function renderContentPage(page, options = {}) {
   const crumbs = buildCrumbs(page);
   const isQuoteTool = options.calculatorId === "fence-quote";
@@ -275,7 +361,7 @@ export function renderContentPage(page, options = {}) {
       ? `<section class="dark-section alt content-block"><div class="prose"><h2>Assumptions &amp; notes</h2>${bullets(options.assumptions)}</div></section>`
       : "";
 
-  const seoPage = page.type === "location" ? { ...page, title: page.title.replace(/ Fence (Company|Contractor)/g, " Fence Service Area"), h1: page.h1.replace(/ Fence (Company|Contractor)/g, " Fence Service Area") } : page;
+  const seoPage = presentForSearch(page);
 
   const body = `
 ${pageHero(seoPage, crumbs)}

@@ -47,6 +47,7 @@ export function renderHomePage() {
       <h1>Granite Bay Fencing by Twin Rivers Fence</h1>
       <p class="sub">Twin Rivers Fence — Granite Bay estate, ranch, pool fences, and custom gates. Call ${site.phoneDisplay}.</p>
       <a href="#contact" class="btn-gold">Get a Free Estimate</a>
+      <a href="tel:${site.phoneTel}" class="btn-gold">Call ${site.phoneDisplay}</a>
       <div class="google-trust-bar" aria-label="Twin Rivers Fence Google review summary">
         <a class="google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer"><span class="google-star-row" aria-label="Reviews on Google">Google reviews</span> — Twin Rivers Fence</a>
         <span>Verified Google Business Profile</span>
@@ -58,7 +59,7 @@ export function renderHomePage() {
   </section>
 
   <section class="photo-section" id="cedar">
-    <img class="photo-bg" src="https://images.unsplash.com/photo-1604015641586-6fa03629f976?auto=format&fit=crop&w=1920&q=85" alt="Stock photo of a wood privacy fence along a residential property line" width="1920" height="1080" loading="eager" decoding="async" fetchpriority="high">
+    <img class="photo-bg" src="https://images.unsplash.com/photo-1604015641586-6fa03629f976?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a wood privacy fence along a residential property line" width="1920" height="1080" loading="eager" decoding="async" fetchpriority="high">
     <div class="photo-content left"><span class="section-tag">Wood Fence Granite Bay</span><h2>Crafted for estate lots.<br>Built to last.</h2><p>Wood fencing in Granite Bay planned for sloped lots, shared property lines, and HOA-approved styles — from redwood privacy screens near Folsom Lake to cedar lines along Auburn Folsom Road.</p></div>
   </section>
 
@@ -96,7 +97,7 @@ export function renderHomePage() {
   </section>
 
   <section class="photo-section overlay-right" id="vinyl">
-    <img class="photo-bg" src="https://images.unsplash.com/photo-1593285247650-cd7bb44adcfd?auto=format&fit=crop&w=1920&q=85" alt="Stock photo of a vinyl privacy fence in a residential yard" width="1920" height="1080" loading="lazy" decoding="async">
+    <img class="photo-bg" src="https://images.unsplash.com/photo-1593285247650-cd7bb44adcfd?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a vinyl privacy fence in a residential yard" width="1920" height="1080" loading="lazy" decoding="async">
     <div class="photo-content right"><span class="section-tag">Vinyl Fence Granite Bay</span><h2>Low upkeep.<br>HOA-approved.</h2><p>Vinyl fencing for clean privacy, pool areas, and street-facing yards that need a polished look without a recurring stain cycle.</p></div>
   </section>
 
@@ -121,7 +122,7 @@ export function renderHomePage() {
   </section>
 
   <section class="photo-section" id="chain-link">
-    <img class="photo-bg" src="https://images.unsplash.com/photo-1586574208875-cd77c2bfb851?auto=format&fit=crop&w=1920&q=85" alt="Stock photo of a chain-link fence along a property boundary" width="1920" height="1080" loading="lazy" decoding="async">
+    <img class="photo-bg" src="https://images.unsplash.com/photo-1586574208875-cd77c2bfb851?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a chain-link fence along a property boundary" width="1920" height="1080" loading="lazy" decoding="async">
     <div class="photo-content left"><span class="section-tag">Chain Link Fence Granite Bay</span><h2>Built to work.<br>Not just look good.</h2><p>Chain link for practical security, dog runs, commercial yards, horse paddocks, and long property lines across Granite Bay.</p></div>
   </section>
 
@@ -171,7 +172,7 @@ export function renderHomePage() {
     </div>
   </section>
 
-  <section class="photo-section short overlay-soft"><img class="photo-bg" src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=1920&q=85" alt="Stock photo of a suburban neighborhood street" width="1920" height="1080" loading="lazy" decoding="async"><h2 class="panorama-title">Granite Bay fence work you can count on.</h2></section>
+  <section class="photo-section short overlay-soft"><img class="photo-bg" src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a suburban neighborhood street" width="1920" height="1080" loading="lazy" decoding="async"><h2 class="panorama-title">Granite Bay fence work you can count on.</h2></section>
 
   <section class="dark-section alt google-reviews-section" data-google-reviews-section>
     <div class="google-review-intro">
@@ -186,6 +187,11 @@ export function renderHomePage() {
     <div class="google-review-actions">
       <a class="btn-gold google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Read Reviews On Google</a>
     </div>
+  </section>
+
+    <section class="dark-section" id="common-jobs">
+    <h2 class="section-heading">Common fence jobs</h2>
+    <p>Most quotes start with one of these: <a href="/fence-repair/">fence repair</a>, <a href="/fence-types/privacy-fence/">privacy fence</a>, <a href="/fence-types/pool-fence/">pool fence</a>, <a href="/custom-gates/">driveway gates</a>, or the <a href="/resources/fence-permit-guide/">permit guide</a>.</p>
   </section>
 
   <section class="dark-section alt" id="local-notes">
@@ -212,9 +218,9 @@ export function renderHomePage() {
   })}`;
 
   return renderLayout({
-    title: "Granite Bay Fence Company | Twin Rivers Fence",
+    title: "Granite Bay Fence Company | Free Estimate",
     description:
-      "Granite Bay fencing by Twin Rivers Fence, CSLB #1089233. Acreage along Douglas Boulevard and Barton Road. Placer County permits, not a city hall. Call (916) 906-2254.",
+      "Granite Bay fence company, licensed CSLB #1089233. Douglas Boulevard and Barton Road. Placer County permits. Free estimate. Call (916) 906-2254.",
     path: "/",
     body,
     schemas: [faqSchema(homeFaqs)],

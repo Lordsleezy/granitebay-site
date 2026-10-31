@@ -8,6 +8,31 @@
   path = "/*"
   function = "block-forms"
 
+
+[[redirects]]
+  from = "https://www.granitebayfencing.com/*"
+  to = "https://granitebayfencing.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.granitebayfencing.com"
+  to = "https://granitebayfencing.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://granitebayfencing.com/*"
+  to = "https://granitebayfencing.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.granitebayfencing.com/*"
+  to = "https://granitebayfencing.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/service-areas/granite-bay"
   to = "/"
@@ -122,12 +147,12 @@
 
 [[redirects]]
   from = "/locations/granite-bay"
-  to = "/service-areas/granite-bay/"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/locations/granite-bay/"
-  to = "/service-areas/granite-bay/"
+  to = "/"
   status = 301
 
 [[redirects]]

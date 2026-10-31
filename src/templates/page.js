@@ -113,8 +113,8 @@ function googleReviewsSection() {
 <section class="dark-section alt google-reviews-section" data-google-reviews-section>
   <div class="google-review-intro">
     <span class="section-tag">Google Reviews</span>
-    <h2>Trusted across Northern California</h2>
-    <p class="sub-text">A verified Google Business Profile with real customer feedback.</p>
+    <h2>Twin Rivers Fence reviews on Google</h2>
+    <p class="sub-text">Company-wide Twin Rivers Fence reviews. Not labeled by city.</p>
     <p class="google-review-status" data-google-reviews-status>Loading verified Google profile...</p>
   </div>
   <div class="google-review-cards" data-google-review-cards>

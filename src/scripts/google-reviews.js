@@ -98,27 +98,11 @@
       node.setAttribute("rel", "noopener noreferrer");
     });
     qsAll("[data-google-reviews-status]").forEach(function (node) {
-      node.textContent = profile.live_reviews_available === false
-        ? "Read real customer reviews, photos, and business details on our official Google Business Profile."
-        : "Recent Google reviews from Twin Rivers Fence customers.";
+      node.textContent = "Twin Rivers Fence reviews are company-wide on Google. They are not labeled by city, so this page links to the profile instead of repeating quotes.";
     });
 
-    var liveReviews = Array.isArray(profile.reviews)
-      ? profile.reviews.filter(function (review) { return review && review.text; }).slice(0, 3)
-      : [];
-
     qsAll("[data-google-review-cards]").forEach(function (container) {
-      if (liveReviews.length) {
-        container.innerHTML = liveReviews.map(function (review) {
-          return '<article class="google-review-card"><div class="google-review-card-head"><div><strong>' +
-            (review.author_name || "Google reviewer") + "</strong><span>" +
-            (review.relative_time_description || "Google review") + '</span></div><div class="google-review-stars" aria-label="' +
-            (review.rating || rating) + ' star Google review">' + starMarkup(review.rating || rating) + "</div></div><p>" +
-            (review.text || "") + "</p></article>";
-        }).join("");
-      } else {
-        container.innerHTML = renderTrustPanel(profile);
-      }
+      container.innerHTML = renderTrustPanel(profile);
     });
   }
 

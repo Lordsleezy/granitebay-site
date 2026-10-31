@@ -180,8 +180,8 @@ function localBusinessSchema() {
     "@context": "https://schema.org",
     "@type": ["HomeAndConstructionBusiness", "FenceContractor"],
     "@id": `${site.domain}/#localbusiness`,
-    name: site.localName,
-    alternateName: site.name,
+    name: site.name,
+    alternateName: [site.localName, site.searchName].filter(Boolean),
     url: site.domain + "/",
     telephone: site.phoneTel,
     priceRange: site.priceRange,
@@ -198,10 +198,13 @@ function localBusinessSchema() {
     sameAs: site.socialSameAs,
     brand: { "@type": "Brand", name: site.name },
     parentOrganization: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.parentUrl,
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://twinriversfence.com/#organization",
+      name: "Twin Rivers Fence",
+      url: "https://twinriversfence.com/",
+      telephone: "+19169062254",
     },
+    branchOf: { "@id": "https://twinriversfence.com/#organization" },
     areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
     address: {
       "@type": "PostalAddress",
@@ -211,8 +214,15 @@ function localBusinessSchema() {
     },
     identifier: {
       "@type": "PropertyValue",
-      name: "California Contractors License",
+      name: "CSLB license",
+      propertyID: "CSLB",
       value: site.license,
+    },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "license",
+      identifier: site.license,
+      recognizedBy: { "@type": "GovernmentOrganization", name: "California Contractors State License Board" },
     },
     description:
       site.schemaDescription ||
@@ -373,7 +383,7 @@ export function renderLayout({
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:site_name" content="${escapeHtml(site.localName)}">
+<meta property="og:site_name" content="${escapeHtml(site.name)}">
 <meta property="og:image" content="${site.ogImage}">
 <meta property="og:image:alt" content="${escapeHtml(site.name)} — ${escapeHtml(site.address.locality)} fence contractors">
 <meta property="og:locale" content="en_US">

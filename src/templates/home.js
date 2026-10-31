@@ -3,9 +3,19 @@ import { escapeHtml, faqSchema, renderLayout, riverContactSection } from "./layo
 
 const homeFaqs = [
   {
+    question: "Does Granite Bay have its own building department for fences?",
+    answer:
+      "No. Granite Bay is an unincorporated community in Placer County, so the county is the permit desk. An HOA in Los Lagos, Treelake, or a similar village is an additional approval, not a substitute for the county.",
+  },
+  {
+    question: "How are Granite Bay fence lines different from Roseville?",
+    answer:
+      "Perimeters are longer, grades are rougher, and native oaks often sit on the property line. A Roseville tract detail underprices that work. We measure the acreage before we quote it.",
+  },
+  {
     question: "Are you a fence company in Granite Bay?",
     answer:
-      "Yes. Granite Bay Fence Company is Twin Rivers Fence's dedicated Granite Bay site. Call (916) 906-2254 for estate lots, ranch lines, pool fencing, and custom gates in Granite Bay and Loomis.",
+      "Granite Bay fencing by Twin Rivers Fence is this site. One licensed company, CSLB #1089233, phone (916) 906-2254. Granite Bay permits go through Placer County. Call for estate lots, ranch lines, pool fencing, and gates.",
   },
   {
     question: "Do you install and repair fences in Granite Bay?",
@@ -34,7 +44,7 @@ export function renderHomePage() {
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <p class="eyebrow">Granite Bay, California · Licensed #${site.license}</p>
-      <h1>Granite Bay Fence Company</h1>
+      <h1>Granite Bay Fencing by Twin Rivers Fence</h1>
       <p class="sub">Twin Rivers Fence — Granite Bay estate, ranch, pool fences, and custom gates. Call ${site.phoneDisplay}.</p>
       <a href="#contact" class="btn-gold">Get a Free Estimate</a>
       <div class="google-trust-bar" aria-label="Twin Rivers Fence Google review summary">
@@ -157,7 +167,7 @@ export function renderHomePage() {
       <p>Granite Bay sits between Folsom Lake and the Sierra foothills — a community defined by larger residential estates, hillside lots, and some of the strictest HOA standards in Placer County. Properties along Douglas Boulevard, Auburn Folsom Road, and Eureka Road often combine long perimeter runs with slope transitions, retaining-wall integrations, and view-preservation rules that favor ornamental iron over solid wood on lake-facing lots.</p>
       <p>We plan every project around the specifics of your address: whether you are in Hidden Lakes with its golf-course adjacency, Los Lagos with estate-scale driveway entries, Treelake Village near Granite Bay High School, or a horse property on the outskirts where ranch fence and residential privacy fencing meet on the same parcel.</p>
       <p>Placer County permitting, fire-hardening spacing near wildland interfaces, wildlife-resistant designs, and storm-durable post footings on sloped terrain are all part of a typical Granite Bay fence conversation — not afterthoughts.</p>
-      <p>Granite Bay Fence Company is Twin Rivers Fence's dedicated site for this market. We still work neighboring cities, but this homepage is written for Granite Bay lots: longer perimeters, ornamental entries, HOA view corridors, and ranch-to-residential transitions — not a city-name swap of a tract-home page.</p>
+      <p>Granite Bay fencing by Twin Rivers Fence is this site for that market. We still work neighboring cities, but this homepage is written for Granite Bay lots: longer perimeters, ornamental entries, HOA view corridors, and ranch-to-residential transitions — not a city-name swap of a tract-home page.</p>
     </div>
   </section>
 
@@ -166,8 +176,8 @@ export function renderHomePage() {
   <section class="dark-section alt google-reviews-section" data-google-reviews-section>
     <div class="google-review-intro">
       <span class="section-tag">Google Reviews</span>
-      <h2>Trusted By Granite Bay Property Owners</h2>
-      <p class="sub-text">A verified Google Business Profile with real customer feedback.</p>
+      <h2>Twin Rivers Fence reviews on Google</h2>
+      <p class="sub-text">Company-wide reviews for Twin Rivers Fence. They are not tagged to this city, so we link to Google instead of copying them here.</p>
       <p class="google-review-status" data-google-reviews-status>Loading verified Google profile...</p>
     </div>
     <div class="google-review-cards" data-google-review-cards>
@@ -176,6 +186,12 @@ export function renderHomePage() {
     <div class="google-review-actions">
       <a class="btn-gold google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Read Reviews On Google</a>
     </div>
+  </section>
+
+  <section class="dark-section alt" id="local-notes">
+    <h2 class="section-heading">Fencing notes for Granite Bay</h2>
+    <p>Granite Bay fencing by Twin Rivers Fence is a location page for one contractor, CSLB #1089233, (916) 906-2254. Granite Bay is not an incorporated city. Fence permits go through Placer County.</p>
+    <p>Lots along Douglas Boulevard, Barton Road, and Auburn Folsom Road are longer than Roseville tract yards, with oaks, slope, and sometimes a horse edge. Los Lagos, Treelake, and Glenbrook add association rules on top of the county permit. We lay out posts around protected oaks instead of drawing a straight line through them. Loomis acreage is the neighboring job we can schedule with the same crew.</p>
   </section>
 
   <section class="dark-section alt faq-section" id="faq">
@@ -196,9 +212,9 @@ export function renderHomePage() {
   })}`;
 
   return renderLayout({
-    title: "Granite Bay Fence Company | Twin Rivers | Estate & Ranch",
+    title: "Granite Bay Fence Company | Twin Rivers Fence",
     description:
-      "Twin Rivers Fence builds estate, ranch, pool fences, and custom gates in Granite Bay and Loomis. Licensed #1089233. Call (916) 906-2254.",
+      "Granite Bay fencing by Twin Rivers Fence, CSLB #1089233. Acreage along Douglas Boulevard and Barton Road. Placer County permits, not a city hall. Call (916) 906-2254.",
     path: "/",
     body,
     schemas: [faqSchema(homeFaqs)],

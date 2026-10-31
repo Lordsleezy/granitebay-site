@@ -169,7 +169,7 @@ function main() {
   fs.writeFileSync(path.join(dist, "sitemap.xml"), buildSitemap(uniqueUrls));
   fs.writeFileSync(
     path.join(dist, "robots.txt"),
-    `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`
+    `User-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`
   );
 
   // Netlify form detection helper (hidden form on a static file is enough if forms exist in HTML)

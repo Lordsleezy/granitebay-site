@@ -1,7 +1,8 @@
 ﻿/** Shared business & site configuration for Granite Bay / Twin Rivers Fence */
 export const site = {
   name: "Twin Rivers Fence",
-  localName: "Granite Bay Fence Company",
+  localName: "Granite Bay Fencing by Twin Rivers Fence",
+  searchName: "Granite Bay Fence Company",
   domain: "https://granitebayfencing.com",
   phoneDisplay: "(916) 906-2254",
   phoneTel: "+19169062254",
@@ -25,8 +26,13 @@ export const site = {
     "Loomis",
   ],
   socialSameAs: [
-    "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
     "https://twinriversfence.com/",
+    "https://grassvalleyfencing.com/",
+    "https://elkgrovefencing.com/",
+    "https://folsomfencing.com/",
+    "https://rocklinfencing.com/",
+    "https://rosevillefencingca.com/",
+    "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
   ],
   ogImage: "https://granitebayfencing.com/favicon-512x512.png",
   themeColor: "#fffaf2",

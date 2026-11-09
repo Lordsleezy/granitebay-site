@@ -119,13 +119,14 @@ function main() {
 
   urls.push(writePage("/", renderHomePage()));
 
+  const offFence = (p) => p.startsWith("/decks/") || p.startsWith("/patios/") || p.startsWith("/calculators/") || p === "/service-areas/auburn/" || p === "/service-areas/folsom/" || p === "/service-areas/roseville/" || p === "/service-areas/rocklin/";
   for (const page of pages) {
-    if (redirectedToHome.has(page.path)) continue;
+    if (redirectedToHome.has(page.path) || offFence(page.path)) continue;
     const url = writePage(page.path, renderContentPage(page));
     if (!page.noindex) urls.push(url);
   }
 
-  for (const page of calculatorPages) {
+  if (false) for (const page of calculatorPages) {
     urls.push(
       writePage(
         page.path,

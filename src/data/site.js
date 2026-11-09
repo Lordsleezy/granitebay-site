@@ -275,17 +275,17 @@ export const serviceNavItems = [
 export const areasNavItems = [
   { href: "/service-areas/", label: "All Areas" },
   { href: "/", label: "Granite Bay" },
-  { href: "/service-areas/rocklin/", label: "Rocklin" },
-  { href: "/service-areas/roseville/", label: "Roseville" },
+  { href: "https://rocklinfencing.com/", label: "Rocklin" },
+  { href: "https://rosevillefencingca.com/", label: "Roseville" },
   { href: "/service-areas/loomis/", label: "Loomis" },
   { href: "/service-areas/lincoln/", label: "Lincoln" },
-  { href: "/service-areas/folsom/", label: "Folsom" },
+  { href: "https://folsomfencing.com/", label: "Folsom" },
   { href: "/service-areas/el-dorado-hills/", label: "El Dorado Hills" },
 ];
 
 export const toolsNavItems = [
   { href: "/calculators/fence-quote/", label: "Fence Quote" },
-  { href: "/calculators/fence-cost-calculator/", label: "Cost Calculator" },
+  { href: "/resources/fence-cost-guide/", label: "Fence Cost Guide" },
   { href: "/calculators/fence-material-calculator/", label: "Material Calculator" },
   { href: "/calculators/post-calculator/", label: "Post Calculator" },
   { href: "/calculators/concrete-calculator/", label: "Concrete Calculator" },
@@ -296,12 +296,9 @@ export const nav = [
   { href: "/services/", label: "Services", dropdown: "services" },
   { href: "/fence-types/", label: "Fencing", dropdown: "fencing" },
   { href: "/gates/", label: "Gates", dropdown: "gates" },
-  { href: "/decks/", label: "Decks", dropdown: "decks" },
-  { href: "/patios/", label: "Patios", dropdown: "patios" },
   { href: "/commercial-fencing/", label: "Commercial" },
   { href: "/service-areas/", label: "Areas", dropdown: "areas" },
   { href: "/resources/", label: "Resources" },
-  { href: "/calculators/", label: "Tools", dropdown: "tools" },
   { href: "/#contact", label: "Quote" },
 ];
 
@@ -346,7 +343,7 @@ export const footerColumns = [
     links: [
       { href: "https://twinriversfence.com/", label: "Twin Rivers Fence" },
       { href: "/resources/fence-cost-guide/", label: "Fence Cost Guide" },
-      { href: "/calculators/fence-cost-calculator/", label: "Cost Calculator" },
+      { href: "/resources/fence-cost-guide/", label: "Fence Cost Guide" },
       { href: "/resources/", label: "All Guides" },
       { href: "/privacy/", label: "Privacy" },
       { href: "/terms/", label: "Terms" },

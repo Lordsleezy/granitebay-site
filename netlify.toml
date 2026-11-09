@@ -281,3 +281,76 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Fence-only: decks, patios, and calculators were ranking for the wrong jobs.
+[[redirects]]
+  from = "/decks"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/decks/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/patios"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/patios/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculators"
+  to = "/resources/fence-cost-guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculators/*"
+  to = "/resources/fence-cost-guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/folsom"
+  to = "https://folsomfencing.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/folsom/"
+  to = "https://folsomfencing.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/roseville"
+  to = "https://rosevillefencingca.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/roseville/"
+  to = "https://rosevillefencingca.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/rocklin"
+  to = "https://rocklinfencing.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/rocklin/"
+  to = "https://rocklinfencing.com/"
+  status = 301
+  force = true

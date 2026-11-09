@@ -3191,15 +3191,15 @@ export const pages = [
         "label": "Granite Bay"
       },
       {
-        "href": "/service-areas/folsom/",
+        "href": "https://folsomfencing.com/",
         "label": "Folsom"
       },
       {
-        "href": "/service-areas/roseville/",
+        "href": "https://rosevillefencingca.com/",
         "label": "Roseville"
       },
       {
-        "href": "/service-areas/rocklin/",
+        "href": "https://rocklinfencing.com/",
         "label": "Rocklin"
       },
       {
@@ -3722,7 +3722,7 @@ export const pages = [
         "label": "Granite Bay"
       },
       {
-        "href": "/service-areas/folsom/",
+        "href": "https://folsomfencing.com/",
         "label": "Folsom"
       },
       {

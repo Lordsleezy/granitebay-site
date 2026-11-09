@@ -1,4 +1,4 @@
-﻿import { site } from "../data/site.js";
+import { site } from "../data/site.js";
 import { escapeHtml, faqSchema, renderLayout, riverContactSection } from "./layout.js";
 
 const homeFaqs = [
@@ -106,8 +106,7 @@ export function renderHomePage() {
     <div class="hub-grid">
       <article class="hub-card"><h3><a href="/fence-types/">Fence Types</a></h3><p>Wood, vinyl, privacy, pool, HOA, ornamental iron, and ranch fencing — with Granite Bay-specific guidance.</p></article>
       <article class="hub-card"><h3><a href="/resources/">Resource Center</a></h3><p>Cost guides, HOA rules, Placer County permits, and maintenance advice written for Granite Bay homeowners.</p></article>
-      <article class="hub-card"><h3><a href="/calculators/">Planning Calculators</a></h3><p>Estimate cost, materials, posts, concrete, perimeter, and a seasonal maintenance schedule.</p></article>
-      <article class="hub-card"><h3><a href="/service-areas/">Service Areas</a></h3><p>Granite Bay plus Folsom, Roseville, Loomis, Rocklin, Lincoln, and El Dorado Hills.</p></article>
+            <article class="hub-card"><h3><a href="/service-areas/">Service Areas</a></h3><p>Granite Bay plus Folsom, Roseville, Loomis, Rocklin, Lincoln, and El Dorado Hills.</p></article>
     </div>
   </section>
 
@@ -131,10 +130,10 @@ export function renderHomePage() {
     <a class="city-tag" href="/">Hidden Lakes</a>
     <a class="city-tag" href="/">Los Lagos</a>
     <a class="city-tag" href="/">Treelake Village</a>
-    <a class="city-tag" href="/service-areas/folsom/">Folsom</a>
-    <a class="city-tag" href="/service-areas/roseville/">Roseville</a>
+    <a class="city-tag" href="https://folsomfencing.com/">Folsom</a>
+    <a class="city-tag" href="https://rosevillefencingca.com/">Roseville</a>
     <a class="city-tag" href="/service-areas/loomis/">Loomis</a>
-    <a class="city-tag" href="/service-areas/rocklin/">Rocklin</a>
+    <a class="city-tag" href="https://rocklinfencing.com/">Rocklin</a>
     <a class="city-tag" href="/service-areas/lincoln/">Lincoln</a>
     <a class="city-tag" href="/service-areas/el-dorado-hills/">El Dorado Hills</a>
   </div></section>
@@ -157,7 +156,6 @@ export function renderHomePage() {
     <a class="expanded-area-tag" href="/gates/driveway-gates/">Gate Installation Granite Bay</a>
     <a class="expanded-area-tag" href="/services/residential-fencing/">Residential Fencing Granite Bay</a>
     <a class="expanded-area-tag" href="/resources/fence-cost-guide/">Fence Cost Guide</a>
-    <a class="expanded-area-tag" href="/calculators/fence-cost-calculator/">Cost Calculator</a>
     <a class="expanded-area-tag" href="/faq/">FAQ Center</a>
   </div></section>
 

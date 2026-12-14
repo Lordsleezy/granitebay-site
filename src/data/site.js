@@ -14,7 +14,10 @@ export const site = {
   priceRange: "$$",
   parentUrl: "https://twinriversfence.com/",
   googleReviewsUrl: "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
-  googleMapsUrl: "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
+  googleMapsUrl: "https://maps.google.com/maps?cid=6217874961313686833",
+  googlePlaceId: "ChIJlW37VwfovIURMeXlZlVUSlY",
+  googleWriteReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJlW37VwfovIURMeXlZlVUSlY",
+  googleMapsEmbedUrl: "https://maps.google.com/maps?cid=6217874961313686833&hl=en&z=11&output=embed",
   address: {
     locality: "Granite Bay",
     region: "CA",
@@ -35,7 +38,7 @@ export const site = {
     "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
   ],
   ogImage: "https://granitebayfencing.com/og-cover.jpg",
-  themeColor: "#070707",
+  themeColor: "#e7f5fd",
   turnstileSiteKey: String(process.env.TURNSTILE_SITE_KEY || "").trim(),
   schemaDescription:
     "Granite Bay fence company for estate lots, ranch lines, ornamental iron, pool fencing, and custom driveway gates. Twin Rivers Fence serves Granite Bay and Placer County, CA.",
@@ -299,6 +302,7 @@ export const nav = [
   { href: "/commercial-fencing/", label: "Commercial" },
   { href: "/service-areas/", label: "Areas", dropdown: "areas" },
   { href: "/resources/", label: "Resources" },
+  { href: "/blog/", label: "Blog" },
   { href: "/#contact", label: "Quote" },
 ];
 
@@ -344,6 +348,7 @@ export const footerColumns = [
       { href: "https://twinriversfence.com/", label: "Twin Rivers Fence" },
       { href: "/resources/fence-cost-guide/", label: "Fence Cost Guide" },
       { href: "/resources/fence-cost-guide/", label: "Fence Cost Guide" },
+      { href: "/blog/", label: "Fence Blog" },
       { href: "/resources/", label: "All Guides" },
       { href: "/privacy/", label: "Privacy" },
       { href: "/terms/", label: "Terms" },

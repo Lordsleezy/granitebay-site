@@ -6,6 +6,8 @@ import { calculatorPages } from "./src/data/calculators.js";
 import { site } from "./src/data/site.js";
 import { renderContentPage } from "./src/templates/page.js";
 import { renderHomePage } from "./src/templates/home.js";
+import { renderBlogIndex, renderBlogPost } from "./src/templates/blog.js";
+import { blogPosts } from "./src/data/blog.js";
 import { renderLayout, escapeHtml } from "./src/templates/layout.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -118,6 +120,10 @@ function main() {
   const redirectedToHome = new Set(["/service-areas/granite-bay/"]);
 
   urls.push(writePage("/", renderHomePage()));
+  urls.push(writePage("/blog/", renderBlogIndex()));
+  for (const post of blogPosts) {
+    urls.push(writePage(post.path, renderBlogPost(post)));
+  }
 
   const offFence = (p) => p.startsWith("/decks/") || p.startsWith("/patios/") || p.startsWith("/calculators/") || p === "/service-areas/auburn/" || p === "/service-areas/folsom/" || p === "/service-areas/roseville/" || p === "/service-areas/rocklin/";
   for (const page of pages) {

@@ -1,5 +1,5 @@
 import { site } from "../data/site.js";
-import { escapeHtml, faqSchema, renderLayout, riverContactSection } from "./layout.js";
+import { escapeHtml, faqSchema, renderLayout, riverContactSection, gbpSection } from "./layout.js";
 
 const homeFaqs = [
   {
@@ -58,6 +58,23 @@ export function renderHomePage() {
     <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><div class="scroll-line"></div></div>
   </section>
 
+  <section class="fence-flair" aria-label="Fence services in motion">
+    <div class="fence-flair-track">
+      <div class="fence-flair-item">Wood privacy<span>Backyard lines that look finished</span></div>
+      <div class="fence-flair-item">Vinyl installs<span>Low-maintenance curb appeal</span></div>
+      <div class="fence-flair-item">Custom gates<span>Side-yard &amp; driveway access</span></div>
+      <div class="fence-flair-item">HOA packets<span>Submittals that get approved</span></div>
+      <div class="fence-flair-item">Fence repair<span>Leaning posts reset right</span></div>
+      <div class="fence-flair-item">Pool fencing<span>Code-minded barriers</span></div>
+      <div class="fence-flair-item">Wood privacy<span>Backyard lines that look finished</span></div>
+      <div class="fence-flair-item">Vinyl installs<span>Low-maintenance curb appeal</span></div>
+      <div class="fence-flair-item">Custom gates<span>Side-yard &amp; driveway access</span></div>
+      <div class="fence-flair-item">HOA packets<span>Submittals that get approved</span></div>
+      <div class="fence-flair-item">Fence repair<span>Leaning posts reset right</span></div>
+      <div class="fence-flair-item">Pool fencing<span>Code-minded barriers</span></div>
+    </div>
+  </section>
+
   <section class="photo-section" id="cedar">
     <img class="photo-bg" src="https://images.unsplash.com/photo-1604015641586-6fa03629f976?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a wood privacy fence along a residential property line" width="1920" height="1080" loading="eager" decoding="async" fetchpriority="high">
     <div class="photo-content left"><span class="section-tag">Wood Fence Granite Bay</span><h2>Crafted for estate lots.<br>Built to last.</h2><p>Wood fencing in Granite Bay planned for sloped lots, shared property lines, and HOA-approved styles — from redwood privacy screens near Folsom Lake to cedar lines along Auburn Folsom Road.</p></div>
@@ -105,6 +122,7 @@ export function renderHomePage() {
     <h2 class="section-heading">Explore the Granite Bay fence resource</h2>
     <div class="hub-grid">
       <article class="hub-card"><h3><a href="/fence-types/">Fence Types</a></h3><p>Wood, vinyl, privacy, pool, HOA, ornamental iron, and ranch fencing — with Granite Bay-specific guidance.</p></article>
+      <article class="hub-card"><h3><a href="/blog/">Fence Blog</a></h3><p>Local cost, HOA, and repair guides written for Granite Bay searchers.</p></article>
       <article class="hub-card"><h3><a href="/resources/">Resource Center</a></h3><p>Cost guides, HOA rules, Placer County permits, and maintenance advice written for Granite Bay homeowners.</p></article>
             <article class="hub-card"><h3><a href="/service-areas/">Service Areas</a></h3><p>Granite Bay plus Folsom, Roseville, Loomis, Rocklin, Lincoln, and El Dorado Hills.</p></article>
     </div>
@@ -172,6 +190,8 @@ export function renderHomePage() {
 
   <section class="photo-section short overlay-soft"><img class="photo-bg" src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a suburban neighborhood street" width="1920" height="1080" loading="lazy" decoding="async"><h2 class="panorama-title">Granite Bay fence work you can count on.</h2></section>
 
+  ${gbpSection({ heading: "Twin Rivers Fence on Google Maps" })}
+
   <section class="dark-section alt google-reviews-section" data-google-reviews-section>
     <div class="google-review-intro">
       <span class="section-tag">Google Reviews</span>
@@ -208,6 +228,17 @@ export function renderHomePage() {
         .join("")}
     </div>
     <p class="seo-service-copy" style="margin-top:2rem;text-align:center"><a href="/faq/">Visit the full FAQ Center</a></p>
+  </section>
+
+  
+  <section class="dark-section" id="blog-preview">
+    <h2 class="section-heading">Granite Bay Fence Blog</h2>
+    <p class="sub-text" style="text-align:center;max-width:640px;margin:0 auto 1.5rem">Fresh guides that help Granite Bay homeowners decide — costs, HOA approvals, wood vs vinyl, and repair vs replace.</p>
+    <div class="blog-grid">
+      <article class="blog-card"><span class="blog-date">Guides</span><h3><a href="/blog/">Read the Granite Bay fence blog</a></h3><p>SEO-friendly posts written for local search — not generic filler.</p><a class="btn-ghost" href="/blog/">Browse posts</a></article>
+      <article class="blog-card"><span class="blog-date">Resources</span><h3><a href="/resources/">Resource center</a></h3><p>Cost, permit, and material guides tied to Granite Bay neighborhoods.</p><a class="btn-ghost" href="/resources/">Open resources</a></article>
+      <article class="blog-card"><span class="blog-date">Google</span><h3><a href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Google Business Profile</a></h3><p>Reviews, photos, hours — verify Twin Rivers Fence before you hire.</p><a class="btn-ghost" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Open profile</a></article>
+    </div>
   </section>
 
   ${riverContactSection({

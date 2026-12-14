@@ -1,6 +1,6 @@
 import { site, nav, fenceNavItems, gateNavItems, deckNavItems, patioNavItems, serviceNavItems, toolsNavItems, footerColumns } from "../data/site.js";
 
-const assetVersion = "20260917-bot4";
+const assetVersion = "20261214-elegant";
 
 const citySites = [
   { label: "Grass Valley Fence Company", href: "https://grassvalleyfencing.com/" },
@@ -413,6 +413,9 @@ export function renderLayout({
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/css/content.css?v=${assetVersion}">
 <style>
@@ -430,7 +433,7 @@ ${schemaTags}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand-link" href="/">${escapeHtml(site.name)}</a>
+    <a class="brand-link" href="/">${escapeHtml(site.searchName || site.localName || site.name)}</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
       <span class="sr-only">Menu</span>
       <span aria-hidden="true"></span>

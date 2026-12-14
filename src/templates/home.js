@@ -44,10 +44,12 @@ export function renderHomePage() {
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <p class="eyebrow">Granite Bay, California · Licensed #${site.license}</p>
-      <h1>Granite Bay Fencing by Twin Rivers Fence</h1>
-      <p class="sub">Twin Rivers Fence — Granite Bay estate, ranch, pool fences, and custom gates. Call ${site.phoneDisplay}.</p>
-      <a href="#contact" class="btn-gold">Get a Free Estimate</a>
-      <a href="tel:${site.phoneTel}" class="btn-gold">Call ${site.phoneDisplay}</a>
+      <h1>Granite Bay <em>Fence Company</em></h1>
+      <p class="sub">Estate, ranch & pool fencing with custom gates. Placer County permits handled. Free estimates.</p>
+      <div class="hero-cta-row">
+        <a href="tel:${site.phoneTel}" class="btn-gold">Call ${site.phoneDisplay}</a>
+        <a href="#contact" class="btn-ghost">Get a Free Estimate</a>
+      </div>
       <div class="google-trust-bar" aria-label="Twin Rivers Fence Google review summary">
         <a class="google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer"><span class="google-star-row" aria-label="Reviews on Google">Google reviews</span> — Twin Rivers Fence</a>
         <span>Verified Google Business Profile</span>
@@ -216,9 +218,9 @@ export function renderHomePage() {
   })}`;
 
   return renderLayout({
-    title: "Granite Bay Fence Company | Free Estimate",
+    title: "Granite Bay Fence Company | Free Estimates · Licensed #1089233",
     description:
-      "Granite Bay fence company, licensed CSLB #1089233. Douglas Boulevard and Barton Road. Placer County permits. Free estimate. Call (916) 906-2254.",
+      "Granite Bay's licensed fence company (CSLB #1089233). Free estimates for estate, ranch, pool fences & gates. Call (916) 906-2254 today.",
     path: "/",
     body,
     schemas: [faqSchema(homeFaqs)],

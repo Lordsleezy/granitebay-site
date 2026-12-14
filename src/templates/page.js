@@ -10,6 +10,7 @@ import {
   leadHoneypotField,
   turnstileWidget,
   riverContactSection,
+  gbpSection,
 } from "./layout.js";
 
 function paragraphs(list = []) {
@@ -372,6 +373,7 @@ ${calculatorMarkup}
 ${assumptions}
 ${faqBlock(page.faqs)}
 ${relatedBlock(page.related)}
+${gbpSection({ heading: `Twin Rivers Fence Google Business Profile` })}
 ${googleReviewsSection()}
 ${contactSection(page.ctaNote)}
 `;

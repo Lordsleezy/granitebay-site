@@ -1,5 +1,5 @@
 import { site } from "../data/site.js";
-import { escapeHtml, faqSchema, renderLayout, riverContactSection } from "./layout.js";
+import { escapeHtml, faqSchema, renderLayout, riverContactSection, gbpSection } from "./layout.js";
 
 const homeFaqs = [
   {
@@ -44,8 +44,8 @@ export function renderHomePage() {
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <p class="eyebrow">Granite Bay, California · Licensed #${site.license}</p>
-      <h1>Granite Bay Fencing by Twin Rivers Fence</h1>
-      <p class="sub">Twin Rivers Fence — Granite Bay estate, ranch, pool fences, and custom gates. Call ${site.phoneDisplay}.</p>
+      <h1>Granite Bay <em>Fence Company</em></h1>
+      <p class="sub">Estate, ranch & pool fencing with custom gates. Placer County permits handled. Free estimates.</p>
       <a href="#contact" class="btn-gold">Get a Free Estimate</a>
       <a href="tel:${site.phoneTel}" class="btn-gold">Call ${site.phoneDisplay}</a>
       <div class="google-trust-bar" aria-label="Twin Rivers Fence Google review summary">
@@ -172,6 +172,8 @@ export function renderHomePage() {
 
   <section class="photo-section short overlay-soft"><img class="photo-bg" src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=1280&q=65" alt="Stock photo of a suburban neighborhood street" width="1920" height="1080" loading="lazy" decoding="async"><h2 class="panorama-title">Granite Bay fence work you can count on.</h2></section>
 
+  ${gbpSection({ heading: "Twin Rivers Fence on Google Maps" })}
+
   <section class="dark-section alt google-reviews-section" data-google-reviews-section>
     <div class="google-review-intro">
       <span class="section-tag">Google Reviews</span>
@@ -210,15 +212,22 @@ export function renderHomePage() {
     <p class="seo-service-copy" style="margin-top:2rem;text-align:center"><a href="/faq/">Visit the full FAQ Center</a></p>
   </section>
 
+  
+  <section class="dark-section" id="blog-preview">
+    <h2 class="section-heading">Granite Bay Fence Blog</h2>
+    <p class="sub-text">Local guides for costs, HOA approvals, materials, and repair vs replace — written for Granite Bay searchers.</p>
+    <p style="text-align:center;margin-top:1rem"><a class="btn-gold" href="/blog/">Read the Granite Bay fence blog</a></p>
+  </section>
+
   ${riverContactSection({
     heading: "Get a free estimate",
     note: "Tell us about your Granite Bay fence project — we will give you a straight answer and a real quote.",
   })}`;
 
   return renderLayout({
-    title: "Granite Bay Fence Company | Free Estimate",
+    title: "Granite Bay Fence Company | Free Estimates · Licensed #1089233",
     description:
-      "Granite Bay fence company, licensed CSLB #1089233. Douglas Boulevard and Barton Road. Placer County permits. Free estimate. Call (916) 906-2254.",
+      "Granite Bay's licensed fence company (CSLB #1089233). Free estimates for estate, ranch, pool fences & gates. Call (916) 906-2254 today.",
     path: "/",
     body,
     schemas: [faqSchema(homeFaqs)],

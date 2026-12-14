@@ -1,6 +1,6 @@
 import { site, nav, fenceNavItems, gateNavItems, deckNavItems, patioNavItems, serviceNavItems, toolsNavItems, footerColumns } from "../data/site.js";
 
-const assetVersion = "20260917-bot4";
+const assetVersion = "20261214-seo";
 
 const citySites = [
   { label: "Grass Valley Fence Company", href: "https://grassvalleyfencing.com/" },
@@ -250,6 +250,16 @@ function localBusinessSchema() {
   if (site.googleMapsUrl) {
     schema.hasMap = site.googleMapsUrl;
   }
+  const sameAs = [...(site.socialSameAs || [])];
+  if (site.googleReviewsUrl && !sameAs.includes(site.googleReviewsUrl)) sameAs.push(site.googleReviewsUrl);
+  if (site.googleMapsUrl && !sameAs.includes(site.googleMapsUrl)) sameAs.push(site.googleMapsUrl);
+  if (sameAs.length) schema.sameAs = sameAs;
+  if (site.googlePlaceId) {
+    schema.identifier = [
+      schema.identifier,
+      { "@type": "PropertyValue", name: "Google Place ID", propertyID: "place_id", value: site.googlePlaceId },
+    ];
+  }
   return schema;
 }
 
@@ -357,6 +367,36 @@ function renderBreadcrumbs(crumbs) {
     })
     .join("")}</ol>
 </nav>`;
+}
+
+
+export function gbpSection({ heading } = {}) {
+  const city = escapeHtml(site.address?.locality || "Local");
+  const title = escapeHtml(heading || `Find Twin Rivers Fence on Google`);
+  const maps = escapeHtml(site.googleMapsEmbedUrl || site.googleMapsUrl || site.googleReviewsUrl || "");
+  const profile = escapeHtml(site.googleReviewsUrl || site.googleMapsUrl || "#");
+  const write = escapeHtml(site.googleWriteReviewUrl || site.googleReviewsUrl || "#");
+  return `
+<section class="gbp-section dark-section alt" id="google-business-profile" data-gbp-section>
+  <div class="gbp-grid" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:1.25rem;align-items:stretch;max-width:1100px;margin:0 auto">
+    <iframe class="gbp-map" title="Twin Rivers Fence on Google Maps" src="${maps}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="width:100%;min-height:320px;border:0;border-radius:12px"></iframe>
+    <div class="gbp-card" style="padding:1.35rem 1.45rem;display:grid;gap:.85rem;align-content:start;background:#fff;border:1px solid rgba(36,50,74,.12);border-radius:12px">
+      <span class="section-tag">Google Business Profile</span>
+      <h2>${title}</h2>
+      <p>Verified fence contractor listing for Twin Rivers Fence — the same licensed crew behind ${city} fencing (CSLB #${escapeHtml(site.license)}).</p>
+      <ul class="gbp-points" style="margin:0;padding-left:1.1rem">
+        <li>Official Google reviews &amp; photos</li>
+        <li>Hours, phone, and service areas</li>
+        <li>Directions and write-a-review link</li>
+      </ul>
+      <div class="gbp-actions" style="display:flex;flex-wrap:wrap;gap:.65rem">
+        <a class="btn-gold" href="${profile}" target="_blank" rel="noopener noreferrer">Open Google Profile</a>
+        <a class="btn-ghost" href="${write}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 22px;border:1px solid rgba(36,50,74,.2);border-radius:4px;text-decoration:none">Write a Review</a>
+        <a class="btn-ghost" href="tel:${site.phoneTel}" style="display:inline-block;padding:12px 22px;border:1px solid rgba(36,50,74,.2);border-radius:4px;text-decoration:none">Call ${escapeHtml(site.phoneDisplay)}</a>
+      </div>
+    </div>
+  </div>
+</section>`;
 }
 
 export function renderLayout({

@@ -38,7 +38,7 @@ export const site = {
     "https://maps.app.goo.gl/rXBxsJXV2E6Z3Luu6",
   ],
   ogImage: "https://granitebayfencing.com/og-cover.jpg",
-  themeColor: "#e7f5fd",
+  themeColor: "#fffaf2",
   turnstileSiteKey: String(process.env.TURNSTILE_SITE_KEY || "").trim(),
   schemaDescription:
     "Granite Bay fence company for estate lots, ranch lines, ornamental iron, pool fencing, and custom driveway gates. Twin Rivers Fence serves Granite Bay and Placer County, CA.",

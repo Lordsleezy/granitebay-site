@@ -1,6 +1,6 @@
 import { site, nav, fenceNavItems, gateNavItems, deckNavItems, patioNavItems, serviceNavItems, toolsNavItems, footerColumns } from "../data/site.js";
 
-const assetVersion = "20261214-bright-gbp";
+const assetVersion = "20261214-seo";
 
 const citySites = [
   { label: "Grass Valley Fence Company", href: "https://grassvalleyfencing.com/" },
@@ -378,21 +378,21 @@ export function gbpSection({ heading } = {}) {
   const write = escapeHtml(site.googleWriteReviewUrl || site.googleReviewsUrl || "#");
   return `
 <section class="gbp-section dark-section alt" id="google-business-profile" data-gbp-section>
-  <div class="gbp-grid">
-    <iframe class="gbp-map" title="Twin Rivers Fence on Google Maps" src="${maps}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    <div class="gbp-card">
+  <div class="gbp-grid" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:1.25rem;align-items:stretch;max-width:1100px;margin:0 auto">
+    <iframe class="gbp-map" title="Twin Rivers Fence on Google Maps" src="${maps}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="width:100%;min-height:320px;border:0;border-radius:12px"></iframe>
+    <div class="gbp-card" style="padding:1.35rem 1.45rem;display:grid;gap:.85rem;align-content:start;background:#fff;border:1px solid rgba(36,50,74,.12);border-radius:12px">
       <span class="section-tag">Google Business Profile</span>
       <h2>${title}</h2>
       <p>Verified fence contractor listing for Twin Rivers Fence — the same licensed crew behind ${city} fencing (CSLB #${escapeHtml(site.license)}).</p>
-      <ul class="gbp-points">
+      <ul class="gbp-points" style="margin:0;padding-left:1.1rem">
         <li>Official Google reviews &amp; photos</li>
         <li>Hours, phone, and service areas</li>
         <li>Directions and write-a-review link</li>
       </ul>
-      <div class="gbp-actions">
+      <div class="gbp-actions" style="display:flex;flex-wrap:wrap;gap:.65rem">
         <a class="btn-gold" href="${profile}" target="_blank" rel="noopener noreferrer">Open Google Profile</a>
-        <a class="btn-ghost" href="${write}" target="_blank" rel="noopener noreferrer">Write a Review</a>
-        <a class="btn-ghost" href="tel:${site.phoneTel}">Call ${escapeHtml(site.phoneDisplay)}</a>
+        <a class="btn-ghost" href="${write}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 22px;border:1px solid rgba(36,50,74,.2);border-radius:4px;text-decoration:none">Write a Review</a>
+        <a class="btn-ghost" href="tel:${site.phoneTel}" style="display:inline-block;padding:12px 22px;border:1px solid rgba(36,50,74,.2);border-radius:4px;text-decoration:none">Call ${escapeHtml(site.phoneDisplay)}</a>
       </div>
     </div>
   </div>
@@ -453,17 +453,14 @@ export function renderLayout({
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/css/content.css?v=${assetVersion}">
 <style>
 .nav-dropdown{position:relative;display:inline-flex;align-items:center}
-.nav-dropdown-panel{display:none!important;position:absolute;top:100%;left:0;z-index:60;grid-template-columns:1fr;gap:.15rem;min-width:15.5rem;max-height:min(70vh,28rem);overflow:auto;padding:.65rem .55rem .55rem;border:1px solid rgba(27,42,56,.12);border-radius:12px;background:#fff;box-shadow:0 18px 40px rgba(27,42,56,.12);margin-top:0}
+.nav-dropdown-panel{display:none!important;position:absolute;top:100%;left:0;z-index:60;grid-template-columns:1fr;gap:.15rem;min-width:15.5rem;max-height:min(70vh,28rem);overflow:auto;padding:.65rem .55rem .55rem;border:1px solid rgba(212,168,83,.22);border-radius:6px;background:rgba(10,10,10,.97);box-shadow:0 18px 50px rgba(0,0,0,.45);margin-top:0}
 .nav-dropdown:hover .nav-dropdown-panel,.nav-dropdown:focus-within .nav-dropdown-panel,.nav-dropdown.is-open .nav-dropdown-panel{display:grid!important;pointer-events:auto}
-.nav-dropdown-panel a{display:block;padding:.55rem .7rem;border-radius:8px;color:rgba(27,42,56,.82);font-size:.76rem;letter-spacing:.04em;text-decoration:none;text-transform:none;white-space:nowrap}
-.nav-dropdown-panel a:hover,.nav-dropdown-panel a:focus-visible{background:rgba(196,120,59,.1);color:var(--cedar,#c4783b)}
+.nav-dropdown-panel a{display:block;padding:.55rem .7rem;border-radius:4px;color:rgba(255,255,255,.78);font-size:.76rem;letter-spacing:.06em;text-decoration:none;text-transform:none;white-space:nowrap}
+.nav-dropdown-panel a:hover,.nav-dropdown-panel a:focus-visible{background:rgba(212,168,83,.12);color:var(--gold)}
 @media(max-width:780px){.nav-dropdown{display:block;width:100%}.nav-dropdown-panel{position:static;width:100%;max-height:none;margin-top:.35rem;padding:.55rem;box-shadow:none}}
 </style>
 ${includeHeroCanvas ? '<link rel="preload" href="/assets/js/site.js" as="script">' : ""}
@@ -473,7 +470,7 @@ ${schemaTags}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand-link" href="/">${escapeHtml(site.searchName || site.localName || site.name)}</a>
+    <a class="brand-link" href="/">${escapeHtml(site.name)}</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
       <span class="sr-only">Menu</span>
       <span aria-hidden="true"></span>

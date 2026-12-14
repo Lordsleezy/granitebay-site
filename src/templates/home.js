@@ -46,33 +46,16 @@ export function renderHomePage() {
       <p class="eyebrow">Granite Bay, California · Licensed #${site.license}</p>
       <h1>Granite Bay <em>Fence Company</em></h1>
       <p class="sub">Estate, ranch & pool fencing with custom gates. Placer County permits handled. Free estimates.</p>
-      <div class="hero-cta-row">
-        <a href="tel:${site.phoneTel}" class="btn-gold">Call ${site.phoneDisplay}</a>
-        <a href="#contact" class="btn-ghost">Get a Free Estimate</a>
-      </div>
+      <a href="#contact" class="btn-gold">Get a Free Estimate</a>
+      <a href="tel:${site.phoneTel}" class="btn-gold">Call ${site.phoneDisplay}</a>
       <div class="google-trust-bar" aria-label="Twin Rivers Fence Google review summary">
-        <a class="google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Google reviews</a>
+        <a class="google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer"><span class="google-star-row" aria-label="Reviews on Google">Google reviews</span> — Twin Rivers Fence</a>
+        <span>Verified Google Business Profile</span>
         <span>Licensed &amp; Insured — #${site.license}</span>
+        <span>Residential &amp; Commercial</span>
       </div>
     </div>
     <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><div class="scroll-line"></div></div>
-  </section>
-
-  <section class="fence-flair" aria-label="Fence services in motion">
-    <div class="fence-flair-track">
-      <div class="fence-flair-item">Wood privacy<span>Backyard lines that look finished</span></div>
-      <div class="fence-flair-item">Vinyl installs<span>Low-maintenance curb appeal</span></div>
-      <div class="fence-flair-item">Custom gates<span>Side-yard &amp; driveway access</span></div>
-      <div class="fence-flair-item">HOA packets<span>Submittals that get approved</span></div>
-      <div class="fence-flair-item">Fence repair<span>Leaning posts reset right</span></div>
-      <div class="fence-flair-item">Pool fencing<span>Code-minded barriers</span></div>
-      <div class="fence-flair-item">Wood privacy<span>Backyard lines that look finished</span></div>
-      <div class="fence-flair-item">Vinyl installs<span>Low-maintenance curb appeal</span></div>
-      <div class="fence-flair-item">Custom gates<span>Side-yard &amp; driveway access</span></div>
-      <div class="fence-flair-item">HOA packets<span>Submittals that get approved</span></div>
-      <div class="fence-flair-item">Fence repair<span>Leaning posts reset right</span></div>
-      <div class="fence-flair-item">Pool fencing<span>Code-minded barriers</span></div>
-    </div>
   </section>
 
   <section class="photo-section" id="cedar">
@@ -122,7 +105,6 @@ export function renderHomePage() {
     <h2 class="section-heading">Explore the Granite Bay fence resource</h2>
     <div class="hub-grid">
       <article class="hub-card"><h3><a href="/fence-types/">Fence Types</a></h3><p>Wood, vinyl, privacy, pool, HOA, ornamental iron, and ranch fencing — with Granite Bay-specific guidance.</p></article>
-      <article class="hub-card"><h3><a href="/blog/">Fence Blog</a></h3><p>Local cost, HOA, and repair guides written for Granite Bay searchers.</p></article>
       <article class="hub-card"><h3><a href="/resources/">Resource Center</a></h3><p>Cost guides, HOA rules, Placer County permits, and maintenance advice written for Granite Bay homeowners.</p></article>
             <article class="hub-card"><h3><a href="/service-areas/">Service Areas</a></h3><p>Granite Bay plus Folsom, Roseville, Loomis, Rocklin, Lincoln, and El Dorado Hills.</p></article>
     </div>
@@ -233,12 +215,8 @@ export function renderHomePage() {
   
   <section class="dark-section" id="blog-preview">
     <h2 class="section-heading">Granite Bay Fence Blog</h2>
-    <p class="sub-text" style="text-align:center;max-width:640px;margin:0 auto 1.5rem">Fresh guides that help Granite Bay homeowners decide — costs, HOA approvals, wood vs vinyl, and repair vs replace.</p>
-    <div class="blog-grid">
-      <article class="blog-card"><span class="blog-date">Guides</span><h3><a href="/blog/">Read the Granite Bay fence blog</a></h3><p>SEO-friendly posts written for local search — not generic filler.</p><a class="btn-ghost" href="/blog/">Browse posts</a></article>
-      <article class="blog-card"><span class="blog-date">Resources</span><h3><a href="/resources/">Resource center</a></h3><p>Cost, permit, and material guides tied to Granite Bay neighborhoods.</p><a class="btn-ghost" href="/resources/">Open resources</a></article>
-      <article class="blog-card"><span class="blog-date">Google</span><h3><a href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Google Business Profile</a></h3><p>Reviews, photos, hours — verify Twin Rivers Fence before you hire.</p><a class="btn-ghost" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Open profile</a></article>
-    </div>
+    <p class="sub-text">Local guides for costs, HOA approvals, materials, and repair vs replace — written for Granite Bay searchers.</p>
+    <p style="text-align:center;margin-top:1rem"><a class="btn-gold" href="/blog/">Read the Granite Bay fence blog</a></p>
   </section>
 
   ${riverContactSection({

@@ -51,10 +51,8 @@ export function renderHomePage() {
         <a href="#contact" class="btn-ghost">Get a Free Estimate</a>
       </div>
       <div class="google-trust-bar" aria-label="Twin Rivers Fence Google review summary">
-        <a class="google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer"><span class="google-star-row" aria-label="Reviews on Google">Google reviews</span> — Twin Rivers Fence</a>
-        <span>Verified Google Business Profile</span>
+        <a class="google-review-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener noreferrer">Google reviews</a>
         <span>Licensed &amp; Insured — #${site.license}</span>
-        <span>Residential &amp; Commercial</span>
       </div>
     </div>
     <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><div class="scroll-line"></div></div>
